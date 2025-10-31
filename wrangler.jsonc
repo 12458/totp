@@ -4,10 +4,11 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "my-react-app",
+	"name": "totp-generator",
 	"main": "worker/index.ts",
 	"compatibility_date": "2025-10-31",
 	"assets": {
+		"directory": "./dist/",
 		"not_found_handling": "single-page-application"
 	},
 	"observability": {
