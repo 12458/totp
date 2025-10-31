@@ -1,69 +1,68 @@
-# React + TypeScript + Vite
+# TOTP Code Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimalistic web application that generates Time-based One-Time Password (TOTP) codes. Built with React, TypeScript, and deployed on Cloudflare Workers.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Generate TOTP codes from a secret key via URL parameter
+- Display current code with countdown timer
+- Preview next code (30 seconds ahead)
+- One-click copy to clipboard
+- Clean minimal wireframe design
 
-## Expanding the ESLint configuration
+## Usage
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Development
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+# Install dependencies
+pnpm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start dev server
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Open the app with your secret
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Navigate to:
 ```
+http://localhost:5173/?secret=YOUR_BASE32_SECRET
+```
+
+Replace `YOUR_BASE32_SECRET` with your TOTP secret (base32-encoded string).
+
+**Example:**
+```
+http://localhost:5173/?secret=JBSWY3DPEHPK3PXP
+```
+
+### Deploy
+
+```bash
+# Build and deploy to Cloudflare Workers
+pnpm deploy
+```
+
+## How It Works
+
+The app:
+1. Reads the `secret` parameter from the URL
+2. Generates TOTP codes using the [otpauth](https://github.com/hectorm/otpauth) library
+3. Updates every second with:
+   - Current 6-digit code
+   - Countdown timer (30-second window)
+   - Preview of next code
+4. Allows copying the current code to clipboard
+
+## Security Notes
+
+- The secret is never sent to any server
+- All TOTP generation happens client-side in the browser
+- The secret remains in the URL for easy bookmarking (be cautious when sharing)
+
+## Tech Stack
+
+- **Frontend:** React 19 + TypeScript + Vite
+- **TOTP Library:** otpauth
+- **Deployment:** Cloudflare Workers + Pages
+- **Package Manager:** pnpm
